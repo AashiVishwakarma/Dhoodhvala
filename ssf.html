@@ -1,0 +1,464 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Shree Shyam Farms — Fresh Dairy in Glass Bottles</title>
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+
+  <meta name="description" content="Shree Shyam Farms — Farm fresh milk in eco-friendly glass bottles. Daily home delivery. Cow & Buffalo milk price list.">
+
+  <style>
+    :root{
+      --farm-green: #4CAF50;
+      --farm-orange: #f57c00;
+      --farm-purple: #6a1b9a;
+      --farm-cream: #fff9f2;
+      --text-dark: #2b2b2b;
+      --muted: #6b6b6b;
+    }
+
+    *{box-sizing:border-box}
+    body{
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(180deg, #f6fbff 0%, var(--farm-cream) 100%);
+      color: var(--text-dark);
+      margin:0;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+    }
+
+    /* NAVBAR */
+    .navbar{ background: linear-gradient(90deg,var(--farm-green), #66bb6a); box-shadow: 0 6px 18px rgba(0,0,0,0.12); }
+    .navbar .navbar-brand{ font-weight:700; letter-spacing:0.5px; color:#fff; }
+    .nav-link{ color: rgba(255,255,255,0.95) !important; font-weight:600; }
+
+    /* HERO */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 30px;
+      align-items: center;
+      padding: 90px 16px 40px;
+      max-width:1200px;
+      margin: 0 auto;
+    }
+
+    /* Left: content */
+    .hero-left h1{
+      color: var(--farm-orange);
+      font-size: clamp(36px, 6vw, 72px);
+      line-height:0.95;
+      font-weight:800;
+      margin:0 0 10px;
+      text-transform:uppercase;
+      letter-spacing: 1px;
+    }
+    .ribbon {
+      display:inline-block;
+      background: var(--farm-purple);
+      color:#fff;
+      padding:8px 16px;
+      border-radius:10px;
+      font-weight:700;
+      margin: 10px 0 18px;
+      box-shadow: 0 6px 18px rgba(223, 160, 41, 0.12);
+    }
+    .hero-left p.lead {
+      font-size:1.05rem;
+      color:var(--muted);
+      margin-bottom: 16px;
+    }
+    .hero-left .features { margin-top: 12px; }
+    .hero-left .features li { margin:8px 0; font-weight:600; color:#3b3b3b; }
+
+    /* Right: poster / bottle */
+    .hero-right{
+      display:flex;
+      justify-content:center;
+      align-items:center;
+      position:relative;
+      padding:10px;
+    }
+    .poster {
+      width:100%;
+      max-width:380px;
+      border-radius:8px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.15);
+      border: 6px solid #fff;
+      background: #fff;
+    }
+
+    /* Price panel */
+    .price-card {
+      margin-top: 22px;
+      border-radius: 18px;
+      overflow:hidden;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.08);
+    }
+    .price-card thead { background:var(--farm-purple); color:#fff; }
+    .price-card tbody td { font-weight:700; }
+
+    /* Delivery banner */
+    .delivery-banner{
+      margin: 30px auto;
+      max-width: 1200px;
+      padding: 12px;
+      border-radius: 12px;
+      background: linear-gradient(90deg, rgba(245,124,0,0.08), rgba(76,175,80,0.04));
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+    }
+    .delivery-banner .left { font-weight:700; color:var(--farm-orange); }
+    .delivery-banner .right { color:var(--muted); }
+
+    /* Products */
+    .products { max-width: 1200px; margin: 20px auto 60px; padding: 0 16px; }
+    .product-card {
+      border-radius: 18px;
+      overflow:hidden;
+      box-shadow: 0 14px 40px rgba(0,0,0,0.08);
+      border: 4px solid rgba(255,255,255,0.6);
+      transition: transform .28s ease, box-shadow .28s ease;
+    }
+    .product-card:hover{ transform: translateY(-8px); box-shadow: 0 20px 60px rgba(0,0,0,0.12); }
+    .product-card .card-body{ padding:18px; }
+    .product-title{ font-weight:700; color:var(--text-dark); }
+    .price { font-weight:800; color:var(--farm-orange); }
+
+    /* Testimonials */
+    .testimonials{ padding:40px 16px 80px; background:linear-gradient(180deg, rgba(106,27,154,0.03), transparent); }
+    .testimonial-card { border-radius:20px; padding:28px; box-shadow: 0 10px 30px rgba(0,0,0,0.08); max-width:760px; margin:0 auto; background:#fff; }
+
+    /* carousel arrows - force pure black icons */
+    .carousel-control-prev-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='black' viewBox='0 0 16 16'%3e%3cpath d='M11 1L3 8l8 7'/%3e%3c/svg%3e");
+    }
+    .carousel-control-next-icon {
+      background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='black' viewBox='0 0 16 16'%3e%3cpath d='M5 1l8 7-8 7'/%3e%3c/svg%3e");
+    }
+    .carousel-control-prev, .carousel-control-next { background: transparent !important; width: 60px; }
+
+    /* Footer */
+    footer{ background: linear-gradient(90deg,#222,#444); color:#fff; padding:36px 16px; margin-top:40px; }
+    footer a { color: #fff; text-decoration:none; }
+    .socials a { color: var(--farm-orange); margin-right:12px; font-size:20px; }
+
+    /* Responsive */
+    @media (max-width: 991px){
+      .hero { grid-template-columns: 1fr; padding-top: 110px; gap: 24px; }
+      .hero-right { order: -1; }
+      .poster { max-width: 280px; }
+      .carousel-control-prev, .carousel-control-next { width:44px; }
+    }
+    @media (max-width: 576px){
+      .hero-left h1 { font-size: 36px; }
+      .poster { max-width:220px; }
+    }
+
+    /* small utilities */
+    .muted { color: var(--muted); }
+    .btn-custom {
+      background: linear-gradient(45deg, var(--farm-orange), #ff9b3d);
+      border: none;
+      color: #fff;
+      padding: 10px 18px;
+      border-radius: 30px;
+      font-weight:700;
+      letter-spacing: 0.3px;
+      box-shadow: 0 10px 28px rgba(245,124,0,0.18);
+    }
+    .btn-outline-green { border:2px solid var(--farm-green); color:var(--farm-green); background:transparent; font-weight:700; border-radius:12px; padding:8px 14px; }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+    <div class="container">
+      <a class="navbar-brand" href="#">Shree Shyam Farms</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navCollapse" aria-controls="navCollapse" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <div class="collapse navbar-collapse" id="navCollapse">
+        <ul class="navbar-nav ms-auto align-items-center">
+          <li class="nav-item"><a class="nav-link" href="#products">Products</a></li>
+          <li class="nav-item"><a class="nav-link" href="#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="#testimonials">Testimonials</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <header style="padding-top:74px;">
+    <div class="hero">
+      <div class="hero-left">
+        <h1>Shree<br>Shyam<br>Farms</h1>
+
+        <div class="ribbon">FARM FRESH &amp; NO PLASTIC USE</div>
+
+        <p class="lead">Glass bottles of pure milk — straight from the farm to your home. Hygienically packed, eco-friendly bottles, and daily delivery across the city.</p>
+
+        <ul class="features list-unstyled">
+          <li>• Pasteurized to high safety standards</li>
+          <li>• Reusable, eco-friendly glass bottles</li>
+          <li>• Fresh Cow &amp; Buffalo milk — daily delivery</li>
+        </ul>
+
+        <div style="margin-top:18px;">
+          <a href="#products" class="btn btn-custom me-2">Shop Fresh Milk</a>
+          <a href="#contact" class="btn btn-outline-green">Contact Us</a>
+        </div>
+
+        <!-- compact price preview -->
+        <div class="price-card mt-4">
+          <table class="table mb-0">
+            <thead>
+              <tr>
+                <th scope="col">Quantity</th>
+                <th scope="col">Cow Milk</th>
+                <th scope="col">Buffalo Milk</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr><td>1 Liter</td><td>59</td><td>65</td></tr>
+              <tr><td>500 ml</td><td>30</td><td>35</td></tr>
+              <tr><td>300 ml</td><td>20</td><td>23</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="hero-right">
+        <!-- Poster image (use the file uploaded) -->
+        <img class="poster" src="WhatsApp Image 2025-11-27 at 23.24.30.jpeg" alt="Shree Shyam Farms poster showing bottle and price" onerror="this.style.display='none'">
+      </div>
+    </div>
+  </header>
+
+  <!-- DELIVERY BANNER -->
+  <div class="delivery-banner container">
+    <div class="left"><i class="bi bi-truck"></i> Daily Home Delivery Available</div>
+    <div class="right muted">Free bottle pickup &amp; cleaning | Contact: <strong>6269112243</strong></div>
+  </div>
+
+  <!-- PRODUCTS -->
+  <section id="products" class="products">
+    <div class="container">
+      <h2 class="fw-bold mb-4">Our Dairy Products</h2>
+      <div class="row g-4">
+        <div class="col-md-4">
+          <div class="product-card card h-100">
+            <img src="https://source.unsplash.com/featured/?milk-bottle,glass" class="card-img-top" alt="Glass bottle fresh milk">
+            <div class="card-body text-center">
+              <div class="product-title">Fresh Milk — 300 ml</div>
+              <div class="price">Rs. 25</div>
+              <p class="muted mb-2">Pasteurized &amp; chilled in glass bottles</p>
+              <button class="btn btn-custom add-to-cart" data-product="Fresh Milk 300ml">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="product-card card h-100">
+            <img src="https://source.unsplash.com/featured/?milk-bottle,500ml" class="card-img-top" alt="500 ml milk bottle">
+            <div class="card-body text-center">
+              <div class="product-title">Fresh Milk — 500 ml</div>
+              <div class="price">Rs. 35</div>
+              <p class="muted mb-2">Probiotic-rich and hygienic</p>
+              <button class="btn btn-custom add-to-cart" data-product="Fresh Milk 500ml">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-md-4">
+          <div class="product-card card h-100">
+            <img src="https://source.unsplash.com/featured/?milk-bottle,1l" class="card-img-top" alt="1 liter milk bottle">
+            <div class="card-body text-center">
+              <div class="product-title">Fresh Milk — 1 L</div>
+              <div class="price">Rs. 69</div>
+              <p class="muted mb-2">Fresh from the farm</p>
+              <button class="btn btn-custom add-to-cart" data-product="Fresh Milk 1L">Add to Cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRICING (larger table) -->
+  <section id="pricing" class="container mb-5">
+    <h2 class="fw-bold mb-3">Price List</h2>
+    <div class="table-responsive shadow-sm rounded">
+      <table class="table text-center table-bordered mb-0">
+        <thead style="background:var(--farm-purple); color:#fff;">
+          <tr>
+            <th>Quantity</th>
+            <th>Cow Milk (Rs.)</th>
+            <th>Buffalo Milk (Rs.)</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr><td>1 Liter</td><td>59</td><td>65</td></tr>
+          <tr><td>500 ml</td><td>30</td><td>35</td></tr>
+          <tr><td>300 ml</td><td>20</td><td>23</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALS -->
+  <section id="testimonials" class="testimonials">
+    <div class="container">
+      <h2 class="fw-bold text-center mb-4">What Our Customers Say</h2>
+      <div id="testimonialCarousel" class="carousel slide" data-bs-ride="carousel" aria-label="Customer testimonials carousel">
+        <div class="carousel-inner">
+          <div class="carousel-item active">
+            <div class="testimonial-card text-center">
+              <p class="mb-2">"The milk in glass bottles is so fresh — my family loves it!"</p>
+              <cite>- Tarun P.</cite>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="testimonial-card text-center">
+              <p class="mb-2">"Eco-friendly and delicious. Delivery is always on time!"</p>
+              <cite>- Abhishek S.</cite>
+            </div>
+          </div>
+          <div class="carousel-item">
+            <div class="testimonial-card text-center">
+              <p class="mb-2">"Best dairy service I've tried. The yogurt is creamy and organic!"</p>
+              <cite>- Aman K.</cite>
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="prev" aria-label="Previous testimonial">
+          <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#testimonialCarousel" data-bs-slide="next" aria-label="Next testimonial">
+          <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contact" class="py-5 bg-light">
+    <div class="container" style="max-width:900px">
+      <h2 class="fw-bold mb-4">Contact Us & Order</h2>
+
+      <div class="row g-4">
+        <div class="col-md-6">
+          <form action="https://formspree.io/f/your-form-id" method="POST" class="bg-white p-4 rounded shadow-sm">
+            <div class="mb-3">
+              <label for="name" class="form-label">Name</label>
+              <input id="name" name="name" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="phone" class="form-label">Phone</label>
+              <input id="phone" name="phone" class="form-control" required>
+            </div>
+            <div class="mb-3">
+              <label for="message" class="form-label">Message / Order</label>
+              <textarea id="message" name="message" rows="4" class="form-control" required></textarea>
+            </div>
+            <button class="btn btn-custom" type="submit">Send Order</button>
+          </form>
+        </div>
+
+        <div class="col-md-6">
+          <div class="bg-white p-4 rounded shadow-sm">
+            <h5>Contact Details</h5>
+            <p class="mb-1"><strong>Phone:</strong> 6269112243</p>
+            <p class="mb-1"><strong>Email:</strong> info@doodhvala.com</p>
+            <p class="mb-0"><strong>Address:</strong> Local farm distribution — Citywide delivery</p>
+
+            <div class="mt-3">
+              <h6 class="mb-2">Cart (demo)</h6>
+              <div id="cartItems" class="mb-2">No items yet</div>
+              <button id="clearCart" class="btn btn-outline-green btn-sm">Clear cart</button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center">
+      <div>
+        <strong>Shree Shyam Farms</strong><br>
+        <small class="muted">Glass bottles • No plastic • Daily fresh milk</small>
+      </div>
+
+      <div class="socials">
+        <a href="#" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+        <a href="#" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+        <a href="#" aria-label="Twitter"><i class="bi bi-twitter"></i></a>
+      </div>
+
+      <div class="text-end small muted">
+        &copy; <span id="year"></span> Shree Shyam Farms — All rights reserved
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <!-- small page scripts -->
+  <script>
+    // footer year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Simple cart demo (localStorage)
+    (function(){
+      const cartKey = 'ssfm_cart';
+      const cartItemsEl = document.getElementById('cartItems');
+      const addButtons = document.querySelectorAll('.add-to-cart');
+      const clearBtn = document.getElementById('clearCart');
+
+      function readCart() {
+        try { return JSON.parse(localStorage.getItem(cartKey)) || []; }
+        catch(e) { return []; }
+      }
+      function writeCart(cart) { localStorage.setItem(cartKey, JSON.stringify(cart)); renderCart(); }
+      function renderCart(){
+        const c = readCart();
+        if(!c.length) cartItemsEl.textContent = 'No items yet';
+        else cartItemsEl.innerHTML = c.map((p,i)=>`<div>${i+1}. ${p}</div>`).join('');
+      }
+
+      addButtons.forEach(btn => {
+        btn.addEventListener('click', function(){
+          const p = this.dataset.product;
+          const cart = readCart();
+          cart.push(p);
+          writeCart(cart);
+          alert(p + ' added to cart');
+        });
+      });
+
+      clearBtn.addEventListener('click', function(){ localStorage.removeItem(cartKey); renderCart(); });
+
+      renderCart();
+    })();
+  </script>
+</body>
+</html>
